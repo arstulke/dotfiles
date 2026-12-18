@@ -35,7 +35,7 @@ in {
       k8s.enable = true;
       google-chrome.disableFeatures = ["PdfOopif"];
       logseq.enable = true;
-      openaws-vpn-client.enable = true;
+      aws-client-vpn.enable = true;
 
       vscode.extensions = with pkgs.my-vscode-extension-sets; [
         # python
