@@ -1,0 +1,45 @@
+name: Lock flake inputs on Renovate branches
+
+on:
+  push:
+    branches:
+      - "renovate/**"
+    paths:
+      - nix/flake.nix
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  flake-lock:
+    name: Run nix flake lock
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: cachix/install-nix-action@v31
+
+      - name: Run nix flake lock
+        run: nix flake lock ./nix
+
+      - name: Commit updated flake.lock
+        id: commit
+        uses: stefanzweifel/git-auto-commit-action@v7
+        with:
+          commit_message: "chore(general): Updating flake.lock"
+          file_pattern: nix/flake.lock
+          commit_user_name: github-actions[bot]
+          commit_user_email: 41898282+github-actions[bot]@users.noreply.github.com
+          commit_author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+
+      # pushes made with GITHUB_TOKEN don't trigger workflows, but workflow_dispatch does
+      - name: Build hosts with updated flake.lock
+        if: steps.commit.outputs.changes_detected == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run build.yml --ref "$GITHUB_REF_NAME"

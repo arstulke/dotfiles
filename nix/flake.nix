@@ -16,7 +16,7 @@
 
     # utils for modular NixOS configurations
     haumea = {
-      url = "github:nix-community/haumea/v0.2.2";
+      url = "github:nix-community/haumea?ref=v0.2.2";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     modulix = {
@@ -35,17 +35,20 @@
     displayconfig-mutter.url = "github:eaglesemanation/displayconfig-mutter";
 
     # NixOS on Raspberry Pi
-    nixos-raspberrypi.url = "github:nvmd/nixos-raspberrypi/main";
+    nixos-raspberrypi = {
+      url = "github:nvmd/nixos-raspberrypi";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # Fast native Spotify client with local playback and Spotify Connect
     spotifast = {
-      url = "github:crmne/spotifast/v0.13.3";
+      url = "github:crmne/spotifast?ref=v0.13.3";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
     # Local-first alternative to Logitech Options+
     openlogi = {
-      url = "github:AprilNEA/OpenLogi/v0.8.3";
+      url = "github:AprilNEA/OpenLogi?ref=v0.8.3";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
   };

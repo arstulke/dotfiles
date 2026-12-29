@@ -3,6 +3,7 @@ name: Build NixOS hosts
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 jobs:
   build-x86_64:
